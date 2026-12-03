@@ -1325,7 +1325,9 @@ public camera_follow_c4(id)
     new holder = entity_c4;
     
     observer_set_mode(id, OBS_IN_EYE);
-    observer_find_next_player(id, _, holder);
+
+    if (entity_get_int(id, EV_INT_iuser2) != holder)
+      observer_find_next_player(id, _, holder);
     
     return PLUGIN_HANDLED;
   }
