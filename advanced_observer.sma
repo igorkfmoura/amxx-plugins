@@ -244,29 +244,29 @@ public debug_print(id)
     return PLUGIN_HANDLED;
   }
   
-  for (new id = 1; id < MAX_PLAYERS; ++id)
+  for (new player = 1; player <= MaxClients; ++player)
   {
-    if (!(camera_debug_bits & (1 << id-1)))
+    if (!(camera_debug_bits & (1 << player-1)))
     {
       continue;
     }
     
-    new observer_target       = get_ent_data_entity(id, "CBasePlayer", "m_hObserverTarget");
-    new observer_lastmode     = get_ent_data(id, "CBasePlayer", "m_iObserverLastMode");
-    new observer_wasfollowing = get_ent_data(id, "CBasePlayer", "m_bWasFollowing");
-    new observer_canswitch    = get_ent_data(id, "CBasePlayer", "m_canSwitchObserverModes");
+    new observer_target       = get_ent_data_entity(player, "CBasePlayer", "m_hObserverTarget");
+    new observer_lastmode     = get_ent_data(player, "CBasePlayer", "m_iObserverLastMode");
+    new observer_wasfollowing = get_ent_data(player, "CBasePlayer", "m_bWasFollowing");
+    new observer_canswitch    = get_ent_data(player, "CBasePlayer", "m_canSwitchObserverModes");
     
-    DEBUG(id, print_chat, "[DEBUG 1/3] target: %d, lastmode: %d, wasfollowing: %s, canswitch: %s", observer_target, observer_lastmode, observer_wasfollowing ? "true" : "false", observer_canswitch ? "true" : "false");
+    DEBUG(player, print_chat, "[DEBUG 1/3] target: %d, lastmode: %d, wasfollowing: %s, canswitch: %s", observer_target, observer_lastmode, observer_wasfollowing ? "true" : "false", observer_canswitch ? "true" : "false");
     
-    new iuser1 = entity_get_int(id, EV_INT_iuser1);
-    new iuser2 = entity_get_int(id, EV_INT_iuser2);
-    new iuser3 = entity_get_int(id, EV_INT_iuser3);
+    new iuser1 = entity_get_int(player, EV_INT_iuser1);
+    new iuser2 = entity_get_int(player, EV_INT_iuser2);
+    new iuser3 = entity_get_int(player, EV_INT_iuser3);
     
-    DEBUG(id, print_chat, "[DEBUG 2/3] iuser{1,2,3}: {%d, %d, %d}", iuser1, iuser2, iuser3);
+    DEBUG(player, print_chat, "[DEBUG 2/3] iuser{1,2,3}: {%d, %d, %d}", iuser1, iuser2, iuser3);
 
-    new Float:next_observer_input = get_ent_data_float(id, "CBasePlayer", "m_flNextObserverInput");
+    new Float:next_observer_input = get_ent_data_float(player, "CBasePlayer", "m_flNextObserverInput");
 
-    DEBUG(id, print_chat, "[DEBUG 3/3] m_flNextObserverInput: %.1f", next_observer_input);
+    DEBUG(player, print_chat, "[DEBUG 3/3] m_flNextObserverInput: %.1f", next_observer_input);
   }
 
   return PLUGIN_HANDLED;
