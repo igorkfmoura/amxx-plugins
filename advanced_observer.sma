@@ -678,14 +678,14 @@ stock observer_find_next_player_direction(id, Direction:dir, Float:maxdistance =
   new CsTeams:team = cs_get_user_team(id);
   new bool:same_team = get_force_camera() != CAMERA_MODE_SPEC_ANYONE && team != CS_TEAM_SPECTATOR;
 
-  for (new target = 1; target <= MaxClients; ++target)
+  for (new player = 1; player <= MaxClients; ++player)
   {
-    if (id == target || target == current || !is_user_alive(target))
+    if (player == current)
     {
       continue;
     }
 
-    target = observer_is_valid_target(id, target, same_team, force_team);
+    new target = observer_is_valid_target(id, player, same_team, force_team);
 
     if (!target)
     {
