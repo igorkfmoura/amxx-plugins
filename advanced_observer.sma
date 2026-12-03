@@ -563,12 +563,11 @@ stock observer_find_next_player(id, reverse=false, target=0, CsTeams:force_team=
     }
     
     new current = start;
-    new count = 0;
 
-    do
+    for (new i = 0; i < MaxClients; i++)
     {  
       current += dir;
-      if (current >= MaxClients)
+      if (current > MaxClients)
       {
         current = 1;
       }
@@ -582,10 +581,7 @@ stock observer_find_next_player(id, reverse=false, target=0, CsTeams:force_team=
       {
         break;
       }
-      
-      count++;
     } 
-    while (current != start || count > 32)
   }
 
   if (newtarget)
