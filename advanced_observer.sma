@@ -1193,7 +1193,7 @@ public jctf_flag(FlagEvent:event, target, team, bool:is_assist)
     {
       observer_set_mode(id, OBS_IN_EYE);
     
-      new spectated = entity_get_int(id, EV_INT_iuser1);
+      new spectated = entity_get_int(id, EV_INT_iuser2);
       if (spectated != target)
       {
         observer_find_next_player(id, _, target);
@@ -1361,7 +1361,7 @@ public camera_follow_flag(id, Entities:type)
   {
     observer_set_mode(id, OBS_IN_EYE);
     
-    new spectated = entity_get_int(id, EV_INT_iuser1);
+    new spectated = entity_get_int(id, EV_INT_iuser2);
     
     if (spectated != holder)
     {
