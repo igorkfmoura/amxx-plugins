@@ -695,9 +695,10 @@ stock observer_find_next_player_direction(id, Direction:dir, Float:maxdistance =
     new Float:target_origin[3];
     entity_get_vector(target, EV_VEC_origin, target_origin);
 
-    target_origin[2] *= 2.0; // Prioritize targets in the same height
-    new Float:distance = xs_vec_distance(id_origin, target_origin);
-    target_origin[2] *= 0.5;
+    new Float:diff[3];
+    xs_vec_sub(target_origin, id_origin, diff);
+    diff[2] *= 2.0; // Prioritize targets in the same height
+    new Float:distance = xs_vec_len(diff);
 
     if (distance > maxdistance || distance > closest_distance)
     {
